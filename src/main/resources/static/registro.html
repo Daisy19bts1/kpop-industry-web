@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro | Hallyu Wave</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="contenedor">
+            <a href="index.html" class="logo">Hallyu Wave</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="historia.html">Historia</a></li>
+                <li><a href="agencias.html">Agencias</a></li>
+                <li><a href="generaciones.html">Generaciones</a></li>
+                <li><a href="registro.html" class="activo">Registro</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding: 60px 0 40px;">
+        <div class="contenedor">
+            <h1>Únete a la <span class="degradado">comunidad</span></h1>
+            <p>Regístrate como fan. Este formulario se conecta con el backend en Java (sin base de datos).</p>
+        </div>
+    </header>
+
+    <section style="padding-top: 10px;">
+        <div class="contenedor">
+            <div class="form-caja">
+                <form id="form-registro">
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+                    </div>
+                    <div class="campo">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required />
+                    </div>
+                    <div class="campo">
+                        <label for="grupoFavorito">Grupo o artista favorito</label>
+                        <select id="grupoFavorito" name="grupoFavorito">
+                            <option value="">Prefiero no decirlo</option>
+                            <option value="Grupo femenino">Grupo femenino</option>
+                            <option value="Grupo masculino">Grupo masculino</option>
+                            <option value="Solista">Solista</option>
+                            <option value="Grupo mixto">Grupo mixto</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primario" style="width: 100%;">Registrarme</button>
+
+                    <div id="mensaje-estado"></div>
+                </form>
+
+                <p class="nota">
+                    * Nota académica: este proyecto no usa base de datos. Los registros se guardan
+                    temporalmente en la memoria del servidor Java y se pierden si el servidor se reinicia.
+                </p>
+            </div>
+
+            <div class="tabla-usuarios">
+                <div class="titulo-seccion">
+                    <h2>Fans registrados</h2>
+                    <p>Lista obtenida en tiempo real desde el backend Java (endpoint <code>/api/usuarios</code>).</p>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Favorito</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-usuarios">
+                        <tr><td colspan="3">Cargando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="contenedor">
+            <p>Proyecto académico sobre la industria del K-pop · Hecho con HTML, CSS y Java Web (Spring Boot)</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
